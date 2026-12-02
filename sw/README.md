@@ -96,7 +96,7 @@ initial $readmemh("sw/build/main.hex", mem);
 
 ## 5. 需要 RTL 配合的三件事
 
-1. **32KB 统一 RAM**：设计约定在存储器分支 `feat/32kb-bram` 的 `docs/unified_ram.md`。
+1. **32KB 统一 RAM**：设计约定见 `docs/unified_ram.md`（在 `docs/ram-handover` 分支，合入 main 后路径不变）。
    软件侧已经按这个约定写好（`link.ld` 的 32KB、`board.h` 的地址），不需要改；
    RTL 侧实现完成后，`sw/build/main.hex` 直接作为 `INIT_FILE`。
 2. **`0x8000_2010` 退出寄存器**：MMIO 译码里加一个地址，写非零就拉高一个
