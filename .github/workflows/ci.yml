@@ -27,3 +27,44 @@ jobs:
 
       - name: Test
         run: make test
+
+  # 软件层：newlib 的 20KB 代码装不装得下，在 CI 里就能知道，
+  # 不用等上板才发现栈和堆撞在一起。
+  software:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install RISC-V toolchain with newlib
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gcc-riscv64-unknown-elf
+          riscv64-unknown-elf-gcc --version | head -1
+
+      - name: Verify newlib and rv32i multilib
+        run: |
+          lib=$(riscv64-unknown-elf-gcc -march=rv32i -mabi=ilp32 -print-file-name=libc.a)
+          echo "libc.a -> $lib"
+          case "$lib" in
+            /*) ;;
+            *) echo "::error::工具链缺少 rv32i/ilp32 的 libc（没有 newlib 或没有该 multilib）"; exit 1 ;;
+          esac
+
+      - name: Build software
+        run: make -C sw CROSS=riscv64-unknown-elf-
+
+      - name: Size budget
+        run: make -C sw check CROSS=riscv64-unknown-elf-
+
+      - name: Upload image
+        uses: actions/upload-artifact@v4
+        with:
+          name: sw-image
+          path: |
+            sw/build/main.hex
+            sw/build/main.elf
+            sw/build/main.map
+          if-no-files-found: error
