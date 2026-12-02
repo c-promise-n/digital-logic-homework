@@ -25,6 +25,7 @@
 
 module pc_fetch (
     input clk,
+    input rst,  //active high
     input pc_ctrl,      
     // control signal from controller
     //1'b0 for using +4 pc
@@ -36,7 +37,9 @@ module pc_fetch (
     // 5 bits pc signal
 );
     always @(posedge clk) begin
-        if (pc_ctrl == 1'b1)
+        if (rst) 
+            pc_o <= 32'b0;
+        else if (pc_ctrl == 1'b1)
             pc_o <= pc_target;
         else 
             pc_o <= pc_o + 32'd4;
