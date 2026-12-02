@@ -30,11 +30,12 @@
 工具链必须带 newlib：
 
 ```bash
-# WSL / Ubuntu
-sudo apt install gcc-riscv64-unknown-elf
-riscv64-unknown-elf-gcc -print-multi-lib | grep rv32i   # 必须能看到 rv32i/ilp32
+# 注意：Ubuntu 的 gcc-riscv64-unknown-elf 不带 newlib（实测 -lc 直接失败），别用。
+# 用 xpack 的 riscv-none-elf-gcc（自带 newlib），下载后把 bin 加进 PATH：
+#   https://github.com/xpack-dev-tools/riscv-none-elf-gcc-xpack/releases
+riscv-none-elf-gcc -march=rv32i -mabi=ilp32 -print-file-name=libc.a   # 必须返回绝对路径
+riscv-none-elf-gcc -print-multi-lib | grep rv32i
 
-# 或者 xpack（自带 newlib，单机装）
 make CROSS=riscv-none-elf-
 ```
 
