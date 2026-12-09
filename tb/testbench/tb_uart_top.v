@@ -1,6 +1,6 @@
 `timescale 1ns/1ps
 
-module uart_top_tb;
+module tb_uart_top;
     localparam integer CLK_PERIOD_NS = 10;
     localparam integer CLK_FREQ_HZ = 100_000_000;
     localparam integer TEST_BAUD_RATE = 1_000_000;
