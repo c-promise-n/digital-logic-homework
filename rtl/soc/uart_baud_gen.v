@@ -1,10 +1,11 @@
+`timescale 1ns/1ps
 // a module to generate half boud signal
 // basically it's a NCO
 // phase_refresh must be connected to negedge detact signal
 module uart_boud_gen
 #(
-    parameter BAUD_RATE = 921_600,
-    parameter CLK_FREQ = 100_000_000
+    parameter CLK_FREQ = 100_000_000,
+    parameter BAUD_RATE = 921_600
 )(
     input clk_100MHz,
     input rst,
